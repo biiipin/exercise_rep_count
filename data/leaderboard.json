@@ -1,0 +1,82 @@
+{
+  "pushup": [
+    {
+      "name": "1",
+      "score": 18
+    },
+    {
+      "name": "111",
+      "score": 18
+    },
+    {
+      "name": "qq",
+      "score": 14
+    },
+    {
+      "name": "1111",
+      "score": 6
+    },
+    {
+      "name": "11",
+      "score": 4
+    }
+  ],
+  "squat": [
+    {
+      "name": "q",
+      "score": 13
+    },
+    {
+      "name": "1",
+      "score": 11
+    },
+    {
+      "name": "111",
+      "score": 8
+    },
+    {
+      "name": "11",
+      "score": 5
+    },
+    {
+      "name": "11111",
+      "score": 1
+    }
+  ],
+  "jumpingjack": [
+    {
+      "name": "1",
+      "score": 21
+    },
+    {
+      "name": "111",
+      "score": 6
+    },
+    {
+      "name": "11",
+      "score": 1
+    }
+  ],
+  "skipping": [
+    {
+      "name": "1",
+      "score": 23
+    },
+    {
+      "name": "111",
+      "score": 7
+    },
+    {
+      "name": "qqq",
+      "score": 0
+    },
+    {
+      "name": "q",
+      "score": 0
+    },
+    {
+      "name": "11",
+      "score": 0
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Fitness Counter</title>
+  <link rel="stylesheet" href="/static/css/style.css"/>
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- MAIN -->
+  <div class="main-col">
+    <div class="hero">
+      <h1>Count. Train.<br><span class="accent">Compete.</span></h1>
+      <p>Choose an exercise to start your 60-second challenge.</p>
+
+      <div class="exercise-grid">
+        <button class="exercise-card" onclick="openModal('pushup')">
+          <div class="exercise-icon">💪</div>
+          <div class="exercise-name">Push-Up</div>
+        </button>
+        <button class="exercise-card" onclick="openModal('squat')">
+          <div class="exercise-icon">🏋️</div>
+          <div class="exercise-name">Squat</div>
+        </button>
+        <button class="exercise-card" onclick="openModal('jumpingjack')">
+          <div class="exercise-icon">🤸</div>
+          <div class="exercise-name">Jumping Jack</div>
+        </button>
+        <button class="exercise-card" onclick="openModal('skipping')">
+          <div class="exercise-icon">🪢</div>
+          <div class="exercise-name">Skipping</div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIDEBAR LEADERBOARD -->
+  <aside class="sidebar">
+    <h2 class="sidebar-title">🏆 Leaderboard</h2>
+
+    <div class="lb-section" id="lb-pushup">
+      <div class="lb-exercise-title">💪 Push-Up</div>
+      <ol class="lb-list"><li class="lb-empty">No scores yet</li></ol>
+    </div>
+    <div class="lb-section" id="lb-squat">
+      <div class="lb-exercise-title">🏋️ Squat</div>
+      <ol class="lb-list"><li class="lb-empty">No scores yet</li></ol>
+    </div>
+    <div class="lb-section" id="lb-jumpingjack">
+      <div class="lb-exercise-title">🤸 Jumping Jack</div>
+      <ol class="lb-list"><li class="lb-empty">No scores yet</li></ol>
+    </div>
+    <div class="lb-section" id="lb-skipping">
+      <div class="lb-exercise-title">🪢 Skipping</div>
+      <ol class="lb-list"><li class="lb-empty">No scores yet</li></ol>
+    </div>
+  </aside>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal-card">
+    <h2>Enter Your Name</h2>
+    <p id="modal-exercise-label" class="modal-subtitle"></p>
+    <input id="playerName" type="text" placeholder="Your name" maxlength="30" autocomplete="off"/>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <button class="btn-primary" onclick="launchGame()">Start</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOADING -->
+<div class="loading-overlay" id="loading">
+  <div class="loading-box">
+    <div class="spinner"></div>
+    <p id="loading-msg">Starting camera…</p>
+  </div>
+</div>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>

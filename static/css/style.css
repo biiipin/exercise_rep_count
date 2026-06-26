@@ -1,0 +1,269 @@
+/* ── reset ─────────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #111213;
+  color: #e2e0e0;
+  min-height: 100vh;
+}
+
+/* ── two-column layout ──────────────────────────────────────────────────────── */
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  min-height: 100vh;
+}
+
+/* ── main column ────────────────────────────────────────────────────────────── */
+.main-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.5rem;
+}
+
+.hero {
+  text-align: center;
+  max-width: 640px;
+}
+
+h1 {
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.accent { color: #473ead; }
+
+.hero p {
+  margin-top: 18px;
+  color: #a0a0a0;
+  font-size: 17px;
+}
+
+/* ── exercise grid ──────────────────────────────────────────────────────────── */
+.exercise-grid {
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.exercise-card {
+  background: #1a1a1c;
+  border: 1px solid #2e2e36;
+  border-radius: 16px;
+  padding: 32px 20px;
+  cursor: pointer;
+  color: #e2e0e0;
+  transition: border-color .22s, transform .22s, box-shadow .22s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.exercise-card:hover {
+  border-color: #473ead;
+  transform: translateY(-5px);
+  box-shadow: 0 8px 28px rgba(71, 62, 173, .25);
+}
+
+.exercise-icon  { font-size: 44px; }
+.exercise-name  { font-size: 18px; font-weight: 600; }
+
+/* ── sidebar ────────────────────────────────────────────────────────────────── */
+.sidebar {
+  background: #15161a;
+  border-left: 1px solid #23242b;
+  padding: 28px 18px;
+  overflow-y: auto;
+}
+
+.sidebar-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: #c9c6f0;
+  margin-bottom: 22px;
+  letter-spacing: .02em;
+}
+
+.lb-section { margin-bottom: 26px; }
+
+.lb-exercise-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #7a78a0;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  margin-bottom: 8px;
+}
+
+.lb-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lb-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #1e1f26;
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 13px;
+  border-left: 3px solid transparent;
+  transition: background .15s;
+}
+
+.lb-row.gold   { border-left-color: #f5c518; }
+.lb-row.silver { border-left-color: #b0b0b0; }
+.lb-row.bronze { border-left-color: #cd7f32; }
+
+.lb-rank  { width: 18px; color: #666; font-weight: 700; font-size: 12px; }
+.lb-name  { flex: 1; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lb-score { font-weight: 700; color: #7ed47e; font-size: 14px; }
+.lb-empty { color: #444; font-size: 12px; padding: 4px 0; }
+
+/* ── modal ──────────────────────────────────────────────────────────────────── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: .2s;
+  z-index: 900;
+}
+
+.modal-overlay.show { opacity: 1; visibility: visible; }
+
+.modal-card {
+  width: 360px;
+  background: #1a1a1c;
+  border: 1px solid #2e2e36;
+  border-radius: 14px;
+  padding: 28px 26px;
+}
+
+.modal-card h2   { font-size: 20px; margin-bottom: 6px; }
+.modal-subtitle  { font-size: 14px; color: #7a78a0; margin-bottom: 18px; }
+
+.modal-card input {
+  width: 100%;
+  padding: 12px 14px;
+  background: #111;
+  color: #e2e0e0;
+  border: 1px solid #333;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+  transition: border-color .15s;
+}
+
+.modal-card input:focus { border-color: #473ead; }
+
+.modal-actions {
+  margin-top: 20px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.btn-primary {
+  background: #473ead;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s;
+}
+.btn-primary:hover { background: #3c3489; }
+
+.btn-cancel {
+  background: transparent;
+  color: #bbb;
+  border: 1px solid #444;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.btn-cancel:hover { border-color: #888; color: #e2e0e0; }
+
+/* ── loading overlay ────────────────────────────────────────────────────────── */
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: .2s;
+  z-index: 950;
+}
+
+.loading-overlay.show { opacity: 1; visibility: visible; }
+
+.loading-box {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.loading-box p { color: #bbb; font-size: 15px; }
+
+.spinner {
+  width: 52px;
+  height: 52px;
+  border: 4px solid #2a2a2a;
+  border-top-color: #473ead;
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── toast ──────────────────────────────────────────────────────────────────── */
+.toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: #2a2a35;
+  border: 1px solid #473ead;
+  color: #e2e0e0;
+  padding: 12px 24px;
+  border-radius: 10px;
+  font-size: 14px;
+  opacity: 0;
+  transition: opacity .3s, transform .3s;
+  z-index: 999;
+  white-space: nowrap;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ── responsive ─────────────────────────────────────────────────────────────── */
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { border-left: none; border-top: 1px solid #23242b; }
+  h1 { font-size: 38px; }
+  .exercise-grid { grid-template-columns: 1fr; }
+}
